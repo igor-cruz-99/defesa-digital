@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperação de Ativos Digitais - Advocacia Especializada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111111;
+            color: #eeeeee;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 220px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 320px; }
+        }
+        .glass-card {
+            background: rgba(35, 35, 35, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .green-glow { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+        .cta-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background-color: #10b981;
+        }
+        .cta-button:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+        }
+        .icon-clock::before { content: '⌛'; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1a1a1a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #10b981; }
+
+        /* Mobile: hero overlay mais forte */
+        @media (max-width: 767px) {
+            .hero-overlay-mobile {
+                background: linear-gradient(to bottom, #111111 0%, rgba(17,17,17,0.85) 50%, #111111 100%) !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card px-4 md:px-6 py-3 md:py-4 border-b border-white/5">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-lg md:text-xl font-bold tracking-tighter flex items-center">
+                <span class="bg-emerald-500 text-black px-2 py-0.5 rounded mr-1">GG</span>
+                <span>GUEDES<span class="text-emerald-500">GOUVEA</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-widest text-zinc-400">
+                <a href="#dashboard" class="hover:text-emerald-400 transition">Dados</a>
+                <a href="#calculadora" class="hover:text-emerald-400 transition">Prejuízo</a>
+                <a href="#passos" class="hover:text-emerald-400 transition">Como Funciona</a>
+            </div>
+            <a href="https://wa.me/5561984525692" class="cta-button text-white px-3 md:px-5 py-2 rounded-md font-bold text-[10px] md:text-xs uppercase tracking-wider whitespace-nowrap">
+                <span class="hidden sm:inline">Falar com Especialista</span>
+                <span class="sm:hidden">Falar Agora</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Section: Hero -->
+    <header class="relative pt-28 md:pt-40 pb-16 md:pb-24 px-4 md:px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img
+                src="https://i.postimg.cc/66SLF4hf/Gemini-Generated-Image-os4t89os4t89os4t.png"
+                alt=""
+                class="w-full h-full object-cover select-none" style="object-position: center 65%;"
+                draggable="false"
+            >
+            <!-- Overlay desktop: escurece esquerda -->
+            <div class="absolute inset-0 hidden md:block" style="background: linear-gradient(to right, #111111 45%, rgba(17,17,17,0.5) 70%, rgba(17,17,17,0.1) 100%);"></div>
+            <!-- Overlay mobile: escurece tudo -->
+            <div class="absolute inset-0 md:hidden hero-overlay-mobile" style="background: linear-gradient(to bottom, #111111 0%, rgba(17,17,17,0.82) 50%, #111111 100%);"></div>
+            <!-- Gradiente topo -->
+            <div class="absolute top-0 left-0 right-0 h-32 md:h-40" style="background: linear-gradient(to bottom, #111111 0%, transparent 100%);"></div>
+            <!-- Gradiente base -->
+            <div class="absolute bottom-0 left-0 right-0 h-32 md:h-48" style="background: linear-gradient(to top, #111111 0%, transparent 100%);"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-16 items-end">
+            <div>
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-[10px] font-bold mb-5 border border-emerald-500/20 uppercase tracking-tighter">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>Proteção Jurídica Especializada</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight mb-5 md:mb-6">
+                    A via judicial é o único caminho para <span class="text-emerald-500">recuperar sua conta</span>.
+                </h1>
+                <p class="text-base md:text-lg text-zinc-400 mb-8 md:mb-10 max-w-lg leading-relaxed">
+                    Hackearam seu Instagram? O suporte da plataforma ignorou você? Recuperamos sua propriedade digital e buscamos indenização por cada dia de conta parada.
+                </p>
+                <a href="https://wa.me/5561984525692" class="cta-button inline-block text-white text-center w-full sm:w-auto px-8 md:px-10 py-4 md:py-5 rounded-lg font-bold text-base md:text-lg green-glow">
+                    REAVER MEU ACESSO AGORA
+                </a>
+            </div>
+
+            <!-- Card urgência -->
+            <div class="glass-card p-6 md:p-10 rounded-2xl relative border border-white/10 shadow-2xl mt-8 md:mt-0">
+                <div class="absolute -top-3 -right-3 bg-red-600 text-white px-3 py-1 rounded text-[10px] font-black uppercase tracking-widest">
+                    Risco Crítico
+                </div>
+                <h3 class="text-lg md:text-xl font-bold mb-4 md:mb-6 flex items-center">
+                    <span class="icon-clock text-emerald-500 mr-2"></span> Prazo de Retenção de Dados
+                </h3>
+                <p class="text-sm text-zinc-400 mb-6 md:mb-8 leading-relaxed">
+                    Após invasão, a Meta retém os logs de IP e acesso por apenas <strong>90 dias</strong>. Sem uma liminar rápida, as provas do crime podem ser apagadas permanentemente.
+                </p>
+                <div class="w-full bg-zinc-800 rounded-full h-3 mb-3">
+                    <div id="urgency-bar" class="bg-emerald-500 h-3 rounded-full transition-all duration-1000" style="width: 82%"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-zinc-500 font-bold uppercase tracking-widest">
+                    <span>Invasão</span>
+                    <span class="text-emerald-400">Janela de Recuperação</span>
+                    <span>Perda Total</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section: Dashboard -->
+    <section id="dashboard" class="py-16 md:py-24 bg-zinc-900/40 px-4 md:px-6 border-y border-white/5">
+        <div class="max-w-4xl mx-auto text-center mb-12 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4 md:mb-6">Por que o Suporte Oficial Falha?</h2>
+            <p class="text-zinc-400 text-base md:text-lg leading-relaxed">
+                As plataformas utilizam automação para processar denúncias, ignorando casos de engenharia social complexa. Nossa atuação substitui o "robô" do suporte por uma <strong>ordem judicial direta</strong>, que obriga o cumprimento sob pena de multa.
+            </p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-6 md:gap-10">
+            <div class="glass-card p-5 md:p-8 rounded-xl">
+                <h4 class="text-sm font-bold mb-6 md:mb-8 text-center uppercase tracking-widest text-emerald-400">Taxa de Eficácia Comparativa</h4>
+                <div class="chart-container">
+                    <canvas id="successChart"></canvas>
+                </div>
+                <div class="mt-6 md:mt-8 grid grid-cols-2 gap-4 text-center">
+                    <div class="p-3 bg-white/5 rounded-lg">
+                        <span class="block text-xl md:text-2xl font-black text-white">12%</span>
+                        <span class="text-[10px] uppercase text-zinc-500">Suporte Comum</span>
+                    </div>
+                    <div class="p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
+                        <span class="block text-xl md:text-2xl font-black text-emerald-500">94%</span>
+                        <span class="text-[10px] uppercase text-emerald-400">Ação Judicial</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 md:gap-4">
+                <div class="glass-card p-4 md:p-8 rounded-xl flex flex-col justify-center items-center border-b-2 border-emerald-500">
+                    <span class="text-2xl md:text-4xl font-black text-white mb-1 md:mb-2">24-72h</span>
+                    <span class="text-[10px] font-bold text-zinc-500 uppercase text-center tracking-tighter">Tempo Médio p/ Liminar</span>
+                </div>
+                <div class="glass-card p-4 md:p-8 rounded-xl flex flex-col justify-center items-center border-b-2 border-zinc-700">
+                    <span class="text-2xl md:text-4xl font-black text-white mb-1 md:mb-2">2.5k+</span>
+                    <span class="text-[10px] font-bold text-zinc-500 uppercase text-center tracking-tighter">Contas Reativadas</span>
+                </div>
+                <div class="glass-card p-4 md:p-8 rounded-xl flex flex-col justify-center items-center border-b-2 border-zinc-700">
+                    <span class="text-2xl md:text-4xl font-black text-white mb-1 md:mb-2">R$ 0</span>
+                    <span class="text-[10px] font-bold text-zinc-500 uppercase text-center tracking-tighter">Custo de Análise Inicial</span>
+                </div>
+                <div class="glass-card p-4 md:p-8 rounded-xl flex flex-col justify-center items-center border-b-2 border-emerald-500">
+                    <span class="text-2xl md:text-4xl font-black text-emerald-500 mb-1 md:mb-2">100%</span>
+                    <span class="text-[10px] font-bold text-zinc-500 uppercase text-center tracking-tighter">Segurança Jurídica</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Perda de Conta -->
+    <section class="py-16 md:py-24 px-4 md:px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 md:mb-5 leading-tight">
+                    Quando você perde sua conta,<br class="hidden sm:block"><span class="text-emerald-500"> perde muito mais do que acesso</span>
+                </h2>
+                <p class="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Sua rotina e seus negócios param. Milhares de usuários têm suas contas suspensas, banidas ou invadidas sem explicação clara e sem suporte efetivo.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- WhatsApp -->
+                <div class="glass-card p-6 md:p-8 rounded-xl border border-white/5 flex flex-col transition-all duration-300"
+                     style="--glow: rgba(37,211,102,0.15);"
+                     onmouseenter="this.style.boxShadow='0 0 40px var(--glow)'; this.style.borderColor='rgba(37,211,102,0.3)'"
+                     onmouseleave="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.05)'">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0" style="background: #25D366;">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="white">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-white mb-1">WhatsApp</h4>
+                    <p class="text-sm text-zinc-500 mb-4">Perder o WhatsApp significa ficar incomunicável</p>
+                    <ul class="space-y-2 md:space-y-3 flex-1">
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Conversas, comprovantes e contratos desaparecem</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Empresas param de vender e perdem clientes</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Credibilidade abalada sem explicação da plataforma</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Como se o telefone da empresa fosse arrancado da tomada</li>
+                    </ul>
+                </div>
+
+                <!-- Instagram -->
+                <div class="glass-card p-6 md:p-8 rounded-xl border border-white/5 flex flex-col transition-all duration-300"
+                     style="--glow: rgba(225,48,108,0.15);"
+                     onmouseenter="this.style.boxShadow='0 0 40px var(--glow)'; this.style.borderColor='rgba(225,48,108,0.3)'"
+                     onmouseleave="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.05)'">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="white">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-white mb-1">Instagram</h4>
+                    <p class="text-sm text-zinc-500 mb-4">Sua vitrine e comunidade se vão em segundos</p>
+                    <ul class="space-y-2 md:space-y-3 flex-1">
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Anos de postagens e seguidores perdidos</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Morte digital e queda de faturamento imediata</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Perda de visibilidade e confiança profissional</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Lembranças e conexões reais desaparecem</li>
+                    </ul>
+                </div>
+
+                <!-- Facebook -->
+                <div class="glass-card p-6 md:p-8 rounded-xl border border-white/5 flex flex-col transition-all duration-300 sm:col-span-2 md:col-span-1"
+                     style="--glow: rgba(24,119,242,0.15);"
+                     onmouseenter="this.style.boxShadow='0 0 40px var(--glow)'; this.style.borderColor='rgba(24,119,242,0.3)'"
+                     onmouseleave="this.style.boxShadow=''; this.style.borderColor='rgba(255,255,255,0.05)'">
+                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 flex-shrink-0" style="background: #1877F2;">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="white">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-white mb-1">Facebook</h4>
+                    <p class="text-sm text-zinc-500 mb-4">Todo o ecossistema digital é afetado</p>
+                    <ul class="space-y-2 md:space-y-3 flex-1">
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Campanhas publicitárias param completamente</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Acesso a páginas e contas vinculadas bloqueado</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Negócio trava sem estrutura digital</li>
+                        <li class="flex items-start gap-2 text-sm text-zinc-400"><span class="text-emerald-500 mt-0.5 flex-shrink-0">▸</span>Ferramentas essenciais de marketing inacessíveis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Calculator -->
+    <section id="calculadora" class="py-16 md:py-24 px-4 md:px-6">
+        <div class="max-w-4xl mx-auto text-center mb-10 md:mb-16">
+            <h2 class="text-2xl md:text-3xl font-bold mb-4">Calculadora de Danos</h2>
+            <p class="text-zinc-400 leading-relaxed text-sm md:text-base">
+                Cada hora sem acesso é uma perda de faturamento, autoridade e clientes. Estime o montante que pode ser pleiteado judicialmente a título de lucros cessantes.
+            </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto glass-card p-6 md:p-10 rounded-2xl grid md:grid-cols-2 gap-8 md:gap-16 items-center">
+            <div class="space-y-6 md:space-y-8">
+                <div>
+                    <label class="block text-[10px] font-black uppercase tracking-widest mb-3 text-emerald-500">Faturamento Médio Diário (R$)</label>
+                    <input type="number" id="dailyRev" value="800" class="w-full bg-zinc-900 border border-zinc-800 rounded p-3 md:p-4 text-white focus:border-emerald-500 outline-none transition-colors font-bold text-lg md:text-xl">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-black uppercase tracking-widest mb-3 text-emerald-500">Tempo de Interrupção</label>
+                    <input type="range" id="daysBlocked" min="1" max="90" value="20" class="w-full accent-emerald-500 cursor-pointer">
+                    <div class="flex justify-between text-[11px] text-zinc-500 mt-2 font-bold uppercase">
+                        <span>1 dia</span>
+                        <span id="daysLabel" class="text-white bg-zinc-800 px-2 py-0.5 rounded">20 dias</span>
+                        <span>90 dias</span>
+                    </div>
+                </div>
+                <div class="p-5 md:p-6 bg-zinc-900 rounded-lg border-l-4 border-emerald-500">
+                    <h5 class="text-[10px] font-black text-zinc-500 mb-2 uppercase tracking-widest">Prejuízo Financeiro Estimado:</h5>
+                    <p id="totalLoss" class="text-3xl md:text-4xl font-black text-white">R$ 16.000,00</p>
+                    <p class="text-[10px] text-zinc-600 mt-3 italic font-medium leading-tight">Cálculo baseado na interrupção de atividades comerciais conforme jurisprudência atual.</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="lossChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: 3 Passos -->
+    <section id="passos" class="py-16 md:py-24 px-4 md:px-6 bg-zinc-900/40 border-y border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10 md:mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4"><span class="text-white font-black">3 passos</span> para recuperar sua conta</h2>
+                <p class="text-zinc-400 text-sm md:text-base">Um processo simples, rápido e 100% orientado por especialistas.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-12">
+                <div class="glass-card p-6 md:p-8 rounded-xl border border-white/5 flex flex-col group hover:border-emerald-500/30 transition-all duration-300">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-zinc-800 flex items-center justify-center mb-5 group-hover:bg-emerald-500/10 transition-colors">
+                        <span class="text-xl md:text-2xl">🔍</span>
+                    </div>
+                    <span class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-2">Passo 01</span>
+                    <h4 class="text-base md:text-lg font-bold mb-2 md:mb-3 text-white">Análise Gratuita</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed flex-1">
+                        Entre em contato pelo WhatsApp e agende uma reunião. Vamos analisar seu caso e verificar sua elegibilidade para a ação.
+                    </p>
+                    <div class="mt-5 h-px bg-gradient-to-r from-emerald-500/40 to-transparent"></div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-xl border border-white/5 flex flex-col group hover:border-emerald-500/30 transition-all duration-300">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-zinc-800 flex items-center justify-center mb-5 group-hover:bg-emerald-500/10 transition-colors">
+                        <span class="text-xl md:text-2xl">📋</span>
+                    </div>
+                    <span class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-2">Passo 02</span>
+                    <h4 class="text-base md:text-lg font-bold mb-2 md:mb-3 text-white">Preparação e Documentação</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed flex-1">
+                        Solicitamos os documentos necessários e orientamos sobre todos os passos. Transparência total e suporte personalizado.
+                    </p>
+                    <div class="mt-5 h-px bg-gradient-to-r from-emerald-500/40 to-transparent"></div>
+                </div>
+
+                <div class="glass-card p-6 md:p-8 rounded-xl border border-white/5 flex flex-col group hover:border-emerald-500/30 transition-all duration-300">
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-zinc-800 flex items-center justify-center mb-5 group-hover:bg-emerald-500/10 transition-colors">
+                        <span class="text-xl md:text-2xl">⚖️</span>
+                    </div>
+                    <span class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-2">Passo 03</span>
+                    <h4 class="text-base md:text-lg font-bold mb-2 md:mb-3 text-white">Recuperação e Acompanhamento</h4>
+                    <p class="text-zinc-400 text-sm leading-relaxed flex-1">
+                        Iniciamos a ação judicial para recuperar sua conta e buscar indenização pelos danos. Você é atualizado sobre cada avanço.
+                    </p>
+                    <div class="mt-5 h-px bg-gradient-to-r from-emerald-500/40 to-transparent"></div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="https://wa.me/5561984525692" class="cta-button inline-flex items-center gap-3 text-white px-8 md:px-10 py-4 md:py-5 rounded-lg font-bold text-sm md:text-base green-glow">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Falar pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 md:py-24 px-4 md:px-6">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 md:mb-12 text-center">Perguntas Frequentes</h2>
+            <div class="space-y-4">
+                <details class="glass-card p-5 md:p-6 rounded-xl group border border-white/5">
+                    <summary class="font-bold cursor-pointer list-none flex justify-between items-center text-zinc-200 text-sm md:text-base">
+                        O serviço é garantido?
+                        <span class="text-emerald-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
+                    </summary>
+                    <p class="mt-4 text-zinc-400 text-sm leading-relaxed">
+                        Embora o direito não seja uma ciência exata, nossa taxa de sucesso em pedidos de liminar para contas hackeadas é superior a 90% quando as provas são coletadas nos primeiros 30 dias após a invasão.
+                    </p>
+                </details>
+                <details class="glass-card p-5 md:p-6 rounded-xl group border border-white/5">
+                    <summary class="font-bold cursor-pointer list-none flex justify-between items-center text-zinc-200 text-sm md:text-base">
+                        E se eu não tiver empresa aberta?
+                        <span class="text-emerald-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
+                    </summary>
+                    <p class="mt-4 text-zinc-400 text-sm leading-relaxed">
+                        Não importa. O Código de Defesa do Consumidor protege tanto o usuário pessoa física quanto o profissional autônomo. A conta do Instagram é considerada um ativo de trabalho e lazer protegido por lei.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 md:py-16 border-t border-white/5 px-4 md:px-6 bg-zinc-950">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10 md:gap-8">
+
+            <!-- Logo + descrição -->
+            <div class="flex-shrink-0">
+                <div class="text-xl font-bold tracking-tighter flex items-center mb-4 md:mb-6">
+                    <span class="bg-emerald-500 text-black px-2 py-0.5 rounded mr-1">GG</span>
+                    <span>GUEDES<span class="text-emerald-500">GOUVEA</span></span>
+                </div>
+                <p class="text-[10px] text-zinc-600 uppercase tracking-widest leading-relaxed max-w-xs">
+                    Advocacia focada em crimes cibernéticos e direito digital. Atendimento em todo território nacional.
+                </p>
+            </div>
+
+            <!-- Links -->
+            <div class="grid grid-cols-2 gap-8 md:gap-12 flex-shrink-0">
+                <div>
+                    <h5 class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-4">Jurídico</h5>
+                    <ul class="text-xs text-zinc-500 space-y-2 font-medium">
+                        <li>OAB/SP 000.000</li>
+                        <li>Ética e Disciplina</li>
+                        <li>Transparência Digital</li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-4">Contato</h5>
+                    <ul class="text-xs text-zinc-500 space-y-2 font-medium">
+                        <li>(61) 98452-5692</li>
+                        <li>contato@guedesgouvea.adv.br</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Endereço + Mapa -->
+            <div class="w-full md:w-auto">
+                <h5 class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-4">Endereço</h5>
+                <p class="text-xs text-zinc-500 font-medium mb-1">Av. Eng. Domingos Ferreira, 3819</p>
+                <p class="text-xs text-zinc-500 font-medium mb-4">Boa Viagem, Recife – PE, 51021-040</p>
+                <a href="https://www.google.com/maps/place/Av.+Eng.+Domingos+Ferreira,+3819-2147483647+-+Boa+Viagem,+Recife+-+PE,+51021-040/@-8.1265898,-34.9057554,16z/data=!3m1!4b1!4m6!3m5!1s0x7ab1fb1a6960eff:0x65480e7f18210568!8m2!3d-8.125868!4d-34.9005183!16s%2Fg%2F11c0rnz8n3?entry=ttu&g_ep=EgoyMDI2MDYyMi4wIKXMDSoASAFQAw%3D%3D"
+                   target="_blank" rel="noopener"
+                   class="block rounded-xl overflow-hidden border border-white/10 hover:border-emerald-500/40 transition-colors group w-full md:w-64">
+                    <div class="relative">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3950.4!2d-34.9057554!3d-8.1265898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7ab1fb1a6960eff%3A0x65480e7f18210568!2sAv.+Eng.+Domingos+Ferreira%2C+Boa+Viagem%2C+Recife+-+PE!5e0!3m2!1spt!2sbr!4v1"
+                            width="100%" height="160"
+                            style="border:0; display:block; filter: grayscale(60%) invert(90%) hue-rotate(175deg) brightness(0.75) saturate(0.6);"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="absolute inset-0 bg-transparent group-hover:bg-emerald-500/5 transition-colors pointer-events-none rounded-xl"></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-12 md:mt-16 pt-8 border-t border-white/5 text-center text-[10px] text-zinc-700 uppercase tracking-widest">
+            © 2024 GUEDES GOUVEA - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <a href="https://wa.me/5561984525692" class="fixed bottom-5 right-4 md:bottom-6 md:right-6 z-50 cta-button rounded-full shadow-2xl flex items-center justify-center gap-2 green-glow px-4 py-3 md:px-6 md:py-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        <span class="font-black text-white text-xs md:text-sm uppercase tracking-widest hidden sm:inline">Recuperar minha conta</span>
+    </a>
+
+    <script>
+        Chart.defaults.color = '#71717a';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const ctxSuccess = document.getElementById('successChart').getContext('2d');
+        new Chart(ctxSuccess, {
+            type: 'bar',
+            data: {
+                labels: ['Suporte Facebook/Instagram', 'Decisão Judicial (Liminar)'],
+                datasets: [{
+                    label: 'Sucesso (%)',
+                    data: [12, 94],
+                    backgroundColor: ['#333333', '#10b981'],
+                    borderRadius: 5,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 100, grid: { color: '#222' } },
+                    x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+                }
+            }
+        });
+
+        const ctxLoss = document.getElementById('lossChart').getContext('2d');
+        const lossChartInstance = new Chart(ctxLoss, {
+            type: 'line',
+            data: {
+                labels: ['Invasão', 'Dia 10', 'Dia 20', 'Dia 30', 'Dia 60', 'Dia 90'],
+                datasets: [{
+                    label: 'Prejuízo (R$)',
+                    data: [0, 0, 0, 0, 0, 0],
+                    borderColor: '#10b981',
+                    borderWidth: 2,
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#10b981',
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { grid: { color: '#222' }, ticks: { font: { size: 10 } } },
+                    x: { grid: { color: '#222' }, ticks: { font: { size: 10 } } }
+                }
+            }
+        });
+
+        const dailyRevInput = document.getElementById('dailyRev');
+        const daysBlockedInput = document.getElementById('daysBlocked');
+        const daysLabel = document.getElementById('daysLabel');
+        const totalLossOutput = document.getElementById('totalLoss');
+
+        function updateCalculator() {
+            const rev = parseFloat(dailyRevInput.value) || 0;
+            const days = parseInt(daysBlockedInput.value);
+            const total = rev * days;
+            daysLabel.innerText = `${days} dias`;
+            totalLossOutput.innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            lossChartInstance.data.datasets[0].data = [0, rev*10, rev*20, rev*30, rev*60, rev*90];
+            lossChartInstance.update('none');
+        }
+
+        dailyRevInput.addEventListener('input', updateCalculator);
+        daysBlockedInput.addEventListener('input', updateCalculator);
+        updateCalculator();
+
+        setInterval(() => {
+            const bar = document.getElementById('urgency-bar');
+            const currentWidth = parseFloat(bar.style.width);
+            if (currentWidth > 5) bar.style.width = (currentWidth - 0.03) + '%';
+        }, 800);
+    </script>
+</body>
+</html>
